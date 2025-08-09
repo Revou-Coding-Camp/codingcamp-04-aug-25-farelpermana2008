@@ -1,0 +1,65 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #854070;
+    color: #e0e0e0;
+}
+
+/* Gaya untuk elemen input dan tombol */
+.input-text, .add-btn, .search-input {
+    border: none;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #1a1919;
+}
+
+.input-text:focus, .search-input:focus {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+.add-btn {
+    background-color: #f43f5e; /* Warna merah muda */
+    color: #121212;
+    font-weight: bold;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.add-btn:hover {
+    background-color: #e11d48;
+}
+
+/* Tombol hapus semua */
+#delete-all-btn {
+    background-color: #ef4444; /* Warna merah */
+    color: #ffffff;
+    font-weight: bold;
+    transition: background-color 0.2s ease-in-out;
+}
+
+#delete-all-btn:hover {
+    background-color: #dc2626;
+}
+
+/* Gaya untuk card statistik */
+.stat-card {
+    background-color: #fbff00;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+/* Gaya untuk item di tabel */
+.task-row.completed td {
+    text-decoration: line-through;
+    opacity: 0.1;
+}
+
+/* Gaya untuk tombol aksi di tabel */
+.action-btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: color 0.2s ease-in-out;
+}

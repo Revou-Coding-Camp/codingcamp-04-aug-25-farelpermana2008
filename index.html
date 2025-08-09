@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-doit by farel </title>
+    <!-- Tailwind CSS CDN untuk styling yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat file CSS kustom -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 sm:p-8 md:p-12">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header aplikasi -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-semibold text-white-500">Todo List</h1>
+        </header>
+
+        <!-- Bagian statistik tugas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="stat-card">
+                <p class="text-lg text-gray-400">TOTAL TUGAS</p>
+                <p id="total-tasks" class="text-3xl font-bold text-purple-400">0</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-lg text-gray-400">SELESAI</p>
+                <p id="completed-tasks" class="text-3xl font-bold text-green-400">0</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-lg text-gray-400">TERTUNDA</p>
+                <p id="pending-tasks" class="text-3xl font-bold text-yellow-400">0</p>
+            </div>
+        </div>
+
+        <!-- Form untuk menambahkan tugas baru -->
+        <form id="todo-form" class="flex flex-col sm:flex-row gap-4 mb-8">
+            <input 
+                type="text" 
+                id="todo-input" 
+                placeholder="Tambahkan tugas baru..." 
+                class="input-text flex-grow focus:ring-green-500 focus:ring-2"
+                required
+            >
+            <input 
+                type="date" 
+                id="due-date-input" 
+                class="input-text"
+            >
+            <button type="submit" class="add-btn flex-shrink-0 px-8">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+            </button>
+        </form>
+
+        <!-- Bagian pencarian dan kontrol lainnya -->
+        <div class="flex flex-col md:flex-row items-center gap-4 mb-6">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Cari tugas..." 
+                class="search-input flex-grow"
+            >
+            <button id="filter-btn" class="bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition hover:bg-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-4.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd" />
+                </svg>
+                MENYARING
+            </button>
+            <button id="sort-btn" class="bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition hover:bg-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M3 3a1 1 0 000 2h11a1 1 0 100-2H3zM3 7a1 1 0 000 2h7a1 1 0 100-2H3zM3 11a1 1 0 100 2h4a1 1 0 100-2H3z" />
+                </svg>
+                MENYORTIR
+            </button>
+            <button id="delete-all-btn" class="py-3 px-6 rounded-lg flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+                HAPUS SEMUA
+            </button>
+        </div>
+
+        <!-- Tabel daftar tugas -->
+        <div class="overflow-x-auto bg-gray-900 rounded-lg shadow-lg">
+            <table class="w-full text-left table-auto">
+                <thead class="bg-gray-800 text-gray-300">
+                    <tr>
+                        <th class="p-4 rounded-tl-lg">TUGAS</th>
+                        <th class="p-4">TENGGAT WAKTU</th>
+                        <th class="p-4">STATUS</th>
+                        <th class="p-4 rounded-tr-lg">TIND</th>
+                    </tr>
+                </thead>
+                <tbody id="todo-table-body" class="divide-y divide-gray-800">
+                    <!-- Baris tugas akan diisi oleh JavaScript -->
+                    <tr id="no-tasks-message">
+                        <td colspan="4" class="p-4 text-center text-gray-500">Tidak ada tugas yang ditemukan</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Memuat file JavaScript kustom -->
+    <script src="script.js"></script>
+</body>
+</html>
